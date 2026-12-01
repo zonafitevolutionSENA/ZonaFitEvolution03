@@ -22,7 +22,7 @@
 | CU-001 | Iniciar sesión                | ACT-01, ACT-02      | Acceder a los módulos según el rol.          | HU-002 / RF-007                                 | Alta          | Implementado                |
 | CU-002 | Registrar cliente             | ACT-01, ACT-02      | Incorporar un socio al sistema.              | HU-001 / RF-001                                 | Alta          | Implementado                |
 | CU-003 | Gestionar planes de membresía | ACT-01              | Mantener el catálogo de tarifas.             | HU-003 / RF-002                                 | Alta          | Implementado                |
-| CU-004 | Validar acceso                | ACT-02, ACT-03      | Permitir el ingreso solo a socios vigentes.  | HU-005, HU-006, HU-007 / RF-003, RF-004, RF-008 | Alta          | Implementado (sensor AS608) |
+| CU-004 | Validar acceso                | ACT-02, ACT-03      | Permitir el ingreso solo a socios vigentes.  | HU-005, HU-006, HU-007, HU-017 / RF-003, RF-004, RF-008, RF-012 | Alta          | Implementado (sensor AS608) |
 | CU-005 | Registrar pago de membresía   | ACT-01, ACT-02      | Asignar o renovar una membresía con su pago. | HU-004, HU-008 / RF-005, RF-006                 | Alta          | Implementado                |
 | CU-006 | Gestionar personal y roles    | ACT-01              | Controlar quién usa el sistema.              | HU-002 / RF-007                                 | Alta          | Implementado                |
 | CU-007 | Consultar registro financiero | ACT-01              | Conocer los ingresos por cliente.            | HU-008 / RF-006                                 | Alta          | Implementado parcialmente   |
@@ -127,15 +127,15 @@
 | Garantías mínimas                   | Ante cualquier error se niega el acceso y el intento queda registrado.     |
 | Postcondición de éxito              | Acceso permitido, resultado visible en la recepción e intento registrado.  |
 | Flujo principal                     | Ver la tabla de flujo de CU-004 en la sección 9.4.                         |
-| Flujos alternativos                 | A1, E1, E2 (ver sección 9.4)                                               |
+| Flujos alternativos                 | A1, A2, E1, E2 (ver sección 9.4)                                               |
 | Excepciones                         | Huella no reconocida; error de conexión.                                   |
 | Reglas de negocio                   | RN-002, RN-009, RN-010                                                     |
 | Datos de entrada y salida           | Entrada: captura de huella. Salida: cliente, permitido/denegado y motivo.  |
 | Requisitos especiales               | RNF-003 (\< 2 s), RNF-006                                                  |
 | Frecuencia / volumen                | Cada ingreso; picos en la mañana y la noche.                               |
-| Historias y requisitos relacionados | HU-005, HU-006, HU-007 / RF-003, RF-004, RF-008                            |
+| Historias y requisitos relacionados | HU-005, HU-006, HU-007, HU-017 / RF-003, RF-004, RF-008, RF-012                            |
 | Pantallas / interfaces              | UI-06, UI-07; INT-01                                                       |
-| Casos de prueba                     | CP-007 a CP-009                                                            |
+| Casos de prueba                     | CP-007 a CP-009, CP-033, CP-034                                            |
 | Responsable de validación           | Liliana Sofía Panesso Méndez (Product Owner)                               |
 | Estado y versión                    | Implementado (sensor AS608) – MVP                                          |
 
@@ -331,6 +331,7 @@
 | **ID alternativo** | **Paso origen** | **Condición**                              | **Flujo alternativo**                | **Resultado**                               |
 | ------------------ | --------------- | ------------------------------------------ | ------------------------------------ | ------------------------------------------- |
 | A1                 | 3               | Membresía vencida, cancelada o inexistente | Niega el acceso y muestra el motivo. | Acceso negado; intento registrado           |
+| A2                 | 2               | Huella no reconocida 3 veces seguidas o lector sin conexión durante 30 s | La pantalla abre «Ingreso por cédula»; la recepción digita la cédula del socio y se aplican los pasos 3 a 5. | Intento registrado con el prefijo «Por cédula:» |
 | E1                 | 2               | Huella no reconocida                       | Niega el acceso (404).               | Intento registrado                          |
 | E2                 | 3               | Error de conexión                          | Muestra el error.                    | Acceso negado; validación manual por cédula |
 

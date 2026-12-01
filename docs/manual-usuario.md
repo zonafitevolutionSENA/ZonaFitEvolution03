@@ -17,6 +17,7 @@
 | 1.7 | 23/11/2026 | Versión v1.0.0 y lista de verificación diligenciada | Juan Diego Mejía Llano |  |  | Borrador |
 | 1.8 | 24/11/2026 | Restablecimiento de la contraseña con un código al correo, sesión que termina al cerrar la pestaña, casillas de términos y avisos al registrar clientes, aviso de vencimiento por correo, botón de regreso y mensajes MSG-16 a MSG-21 | Juan Diego Mejía Llano |  |  | Borrador |
 | 1.9 | 24/11/2026 | Versión v1.1.0 del sistema | Juan Diego Mejía Llano |  |  | Borrador |
+| 1.10 | 01/12/2026 | Ingreso manual por cédula en la pantalla de ingreso (PRU-05) y mensajes MSG-13, MSG-22 y MSG-23 | Juan Diego Mejía Llano |  |  | Borrador |
 
 ### Aprobaciones
 
@@ -87,7 +88,7 @@ Este manual explica cómo utilizar el sistema de acuerdo con los roles y funcion
 | MOD-02     | Clientes            | Registrar, buscar y editar clientes, registrar su huella y ver el estado de su membresía.                                                                                                                                                                             | Administrador, Empleado                      |
 | MOD-03     | Membresías          | Asignar y renovar por cédula.                                                                                                                                                                                                                                         | Administrador, Empleado                      |
 | MOD-04     | Planes              | Consultar el catálogo (cada plan permite un ingreso por día); el Administrador crea, edita y desactiva.                                                                                                                                                               | Administrador (gestión), Empleado (consulta) |
-| MOD-05     | Pantalla de ingreso | Validar el ingreso del socio con su huella en una ventana aparte, sin sesión; el resultado se muestra 2 segundos (4 segundos si la huella no está registrada). En el portátil de recepción se abre sola al encender el equipo. La primera vez en cada navegador se abre con el token que entrega el administrador (?pantalla=acceso\&token=…); después basta con ?pantalla=acceso. | Administrador, Empleado                      |
+| MOD-05     | Pantalla de ingreso | Validar el ingreso del socio con su huella en una ventana aparte, sin sesión; el resultado se muestra 2 segundos (4 segundos si la huella no está registrada). Si la huella falla 3 veces seguidas o el lector no se conecta en 30 segundos, la recepción valida el ingreso con la cédula del socio. En el portátil de recepción se abre sola al encender el equipo. La primera vez en cada navegador se abre con el token que entrega el administrador (?pantalla=acceso\&token=…); después basta con ?pantalla=acceso. | Administrador, Empleado                      |
 | MOD-06     | Historial           | Consultar intentos de acceso con filtros.                                                                                                                                                                                                                             | Administrador, Empleado                      |
 | MOD-07     | Personal            | Crear y eliminar usuarios del personal.                                                                                                                                                                                                                               | Administrador                                |
 | MOD-08     | Registro financiero | Resumen de pagos por cliente (solo lectura).                                                                                                                                                                                                                          | Administrador                                |
@@ -314,8 +315,11 @@ Las capturas se tomaron de la aplicación con datos ficticios; los nombres de bo
 1. En el portátil de recepción la pantalla de ingreso se abre sola al encender el equipo; también se abre con el acceso «Pantalla de ingreso ZonaFit» del escritorio.
 2. Con la pantalla en «Tu entrenamiento empieza aquí», el socio pone el dedo en el lector.
 3. La pantalla muestra durante 2 segundos «Acceso permitido» o «Acceso denegado» con el motivo, y vuelve a la espera.
-4. Si la huella no está registrada aparece «Acércate a recepción para registrar tu huella» durante 4 segundos.
+4. Si la huella no se reconoce aparece «Huella no reconocida – Vuelve a colocar el dedo (intento N de 3)» durante 4 segundos, con la invitación a registrar la huella en recepción.
 5. Si aparece «Conectando con el lector…», la pantalla reintenta sola cada 5 segundos; si no cambia, revise internet y el cable del lector.
+6. Ingreso por cédula: después de 3 lecturas seguidas de huella no reconocida, o si el lector lleva 30 segundos sin conectarse, la pantalla muestra «Ingreso por cédula». La cédula la digita siempre la recepción, nunca el socio.
+7. Digite la cédula del socio (solo números, de 6 a 15 dígitos) y pulse «Validar ingreso». La pantalla muestra «Acceso permitido» o «Acceso denegado» con las mismas reglas que la huella, y el historial registra el intento con «Por cédula:». Si el socio no tiene huella, se le invita a registrarla.
+8. Para volver a la huella pulse «Volver al lector». Si nadie escribe en 30 segundos, la pantalla vuelve sola al lector.
 
 ![Figura 4. Validar acceso en la pantalla de ingreso (PRU-05).](capturas/11-pantalla.png)
 
@@ -477,7 +481,7 @@ Las capturas se tomaron de la aplicación con datos ficticios; los nombres de bo
 | MSG-10     | Lector desconectado: inicia el agente en el portátil del lector       | El agente del lector no está encendido o el portátil no tiene internet. | Revisar internet y el cable USB del lector; abrir «Verificar lector ZonaFit» en el escritorio o reiniciar el portátil.                  | Si persiste                            |
 | MSG-11     | Pantalla de ingreso no autorizada                                     | El navegador no tiene guardado el token de la pantalla.                 | Abrir una vez la dirección con ?pantalla=acceso\&token=… que entrega el administrador. | Si no se tiene el token                |
 | MSG-12 | Tu entrenamiento empieza aquí. Coloca tu dedo en el lector para ingresar | La pantalla de ingreso está lista para leer la huella. | Poner el dedo en el lector. | No |
-| MSG-13 | Acércate a recepción para registrar tu huella | La huella leída no está registrada (se muestra 4 segundos). | Registrar la huella del socio desde Clientes. | No |
+| MSG-13 | Huella no reconocida. Vuelve a colocar el dedo (intento N de 3) | La huella leída no está registrada (se muestra 4 segundos con la invitación «¿Aún no tienes tu huella registrada? Acércate a recepción y regístrala»). Al tercer intento se abre el ingreso por cédula. | Registrar la huella del socio desde Clientes. | No |
 | MSG-14 | Conectando con el lector… | El agente o el servidor aún no responden; la pantalla reintenta sola cada 5 segundos. | Esperar; si no cambia, revisar internet y el cable del lector. | Si persiste |
 | MSG-15 | Ya ingresó hoy a las <hora>: solo se permite un ingreso por día | El socio ya entró hoy hace más de 30 minutos. Si vuelve a poner el dedo antes de 30 minutos, se muestra «Ingreso ya registrado hoy a las <hora>» y se permite. | Explicar la regla al socio. | No |
 | MSG-16 | Si el correo está registrado, te enviamos un código de verificación. Revisa tu bandeja de entrada y la carpeta de spam. | Se pidió el código de recuperación (el mensaje es igual exista o no el correo). | Revisar el correo y la carpeta de spam. | No |
@@ -486,6 +490,8 @@ Las capturas se tomaron de la aplicación con datos ficticios; los nombres de bo
 | MSG-19 | La nueva contraseña debe ser distinta de la anterior | Se escribió la misma contraseña. | Escribir otra. | No |
 | MSG-20 | Contraseña actualizada. Ya puedes iniciar sesión con la nueva contraseña. | El cambio se guardó y se cerraron las sesiones abiertas. | Iniciar sesión. | No |
 | MSG-21 | Debes aceptar los términos y el tratamiento de datos para registrar al cliente. | Falta la casilla obligatoria al registrar. | Leer los términos al cliente y marcar la casilla. | No |
+| MSG-22 | Ingreso por cédula. No se pudo validar la huella. Recepción: digita la cédula del socio. | La huella falló 3 veces seguidas o el lector lleva 30 segundos sin conectarse. | Digitar la cédula del socio y pulsar «Validar ingreso», o «Volver al lector». | No |
+| MSG-23 | No hay ningún cliente registrado con esa cédula. | La cédula digitada no pertenece a ningún cliente; el intento queda en el historial. | Revisar la cédula o registrar al cliente desde Clientes. | No |
 
 ### 11.1 Cómo reportar un error
 
@@ -588,7 +594,7 @@ Las capturas se tomaron de la aplicación con datos ficticios; los nombres de bo
 | ----------- | --------- | ------------------------------------ | ----------- | -------------------- |
 | 1.0 (v1.0.0) | 23/11/2026 | Versión de la entrega | — | — |
 | 1.1 (v1.1.0) | 24/11/2026 | «¿Olvidaste tu contraseña?», casillas de términos y avisos en Clientes, aviso de vencimiento por correo, botón de regreso y sesión que termina al cerrar la pestaña | Bajo | Pedir la autorización de avisos a los clientes ya registrados |
-|             |           |                                      |             |                      |
+| 1.10 | 01/12/2026 | Ingreso por cédula en la pantalla de ingreso cuando la huella falla 3 veces o el lector no responde | Bajo | La recepción digita la cédula del socio cuando la pantalla lo pida |
 |             |           |                                      |             |                      |
 
 <table>
