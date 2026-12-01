@@ -20,6 +20,7 @@
 | 1.1 | 23/11/2026 | Contrato OpenAPI y Swagger UI publicados; 50 pruebas unitarias | Juan Diego Mejía Llano |  |  | Borrador |
 | 1.2 | 24/11/2026 | Funcionalidades posteriores a la v1.0.0: recuperación de contraseña, envío de correos con Brevo, aviso de vencimiento y consentimientos (CR-010, CR-011); 9 tablas, DT-07 resuelta en parte, 93 pruebas | Juan Diego Mejía Llano |  |  | Borrador |
 | 1.3 | 24/11/2026 | Etiqueta y Release v1.1.0 con las funciones posteriores a la entrega | Juan Diego Mejía Llano |  |  | Borrador |
+| 1.4 | 01/12/2026 | Cambios CHG-09 a CHG-11 (avisos y consentimientos, recuperación de contraseña e ingreso por cédula), cobertura RF-001 a RF-012, totales de requisitos y 95 pruebas | Juan Diego Mejía Llano |  |  | Borrador |
 
 ### Aprobaciones
 
@@ -129,15 +130,18 @@ Este informe formaliza el cierre del proyecto, registra la versión entregada y 
 | CHG-06        | El backend se publicó en un hosting distinto de Render: API y MySQL en Railway; el frontend, en Vercel (11/11/2026).                                                            |                       | Equipo          | TT-009, INT-02, RSD-07                 | Aprobado e implementado |
 | CHG-07 | Un solo ingreso por día en cualquier plan; una nueva lectura del mismo socio dentro de 30 minutos cuenta como el mismo ingreso (sin registrar otro ni descontar). | 23/11/2026 | STK-01 | RF-002, RF-003, RN-015 | Aprobado e implementado |
 | CHG-08 | RNF-007 se limita a Chrome (computador, tablet y celular); Edge y Firefox quedan fuera del alcance de la verificación. | 23/11/2026 | STK-01 | RNF-007, UX-02 | Aprobado |
+| CHG-09 | Aviso por correo 7 días antes del vencimiento (un solo aviso, planes de 15 días o más) y consentimientos del cliente al registrarse. | 24/11/2026 | STK-01 | RF-010, RF-011, HU-015, HU-016 | Aprobado e implementado |
+| CHG-10 | Recuperación de contraseña del personal con código al correo y cierre de sesiones; envío de correos por Brevo porque Railway bloquea el SMTP. | 24/11/2026 | Equipo | RF-009, HU-014 | Aprobado e implementado |
+| CHG-11 | Ingreso manual por cédula en la pantalla de ingreso: tras 3 lecturas seguidas de huella no reconocida o 30 s sin lector, la recepción digita la cédula del socio. | 01/12/2026 | Equipo | RF-012, HU-017, CU-004 | Aprobado e implementado |
 
 ## 5\. Estado de requisitos y trazabilidad
 
 | **Tipo**          | **Total** | **Aprobados** | **Parciales** | **No implementados** | **No aplican** | **Cobertura %** |
 | ----------------- | --------- | ------------- | ------------- | -------------------- | -------------- | --------------- |
-| RF                | 8         |               |               |                      |                |                 |
+| RF                | 12        |               |               |                      |                |                 |
 | RNF               | 7         |               |               |                      |                |                 |
-| Reglas de negocio | 12        |               |               |                      |                |                 |
-| Total             | 27        |               |               |                      |                |                 |
+| Reglas de negocio | 19        |               |               |                      |                |                 |
+| Total             | 38        |               |               |                      |                |                 |
 
 ### 5.1 Requisitos pendientes o parcialmente cumplidos
 
@@ -240,7 +244,7 @@ Este informe formaliza el cierre del proyecto, registra la versión entregada y 
 
 | **Indicador**                      | **Meta** | **Resultado** | **Cumple** | **Fuente** |
 | ---------------------------------- | -------- | ------------- | ---------- | ---------- |
-| Cobertura de pruebas               | RF críticos con caso aprobado | 100 % de RF-001 a RF-011 (RF-009 a RF-011 con pruebas automáticas); 65 % de líneas | Sí | docs/pruebas/CIC-01-resultados.md |
+| Cobertura de pruebas               | RF críticos con caso aprobado | 100 % de RF-001 a RF-012 (RF-009 a RF-012 con pruebas automáticas); 65 % de líneas | Sí | docs/pruebas/CIC-01-resultados.md |
 | Defectos críticos abiertos         | 0        | 0 | Sí | docs/pruebas/CIC-01-resultados.md |
 | Build / pipeline exitoso           | Sí       | Pruebas, lint, build, audit e integración en GitHub Actions (.github/workflows/ci.yml) | Sí | Pestaña Actions del repositorio |
 | Tiempo de respuesta crítico        | < 2 s (RNF-003) | p95 6,4 ms en el servidor | Sí (falta medir con el sensor) | docs/pruebas/CIC-01-resultados.md |
@@ -347,7 +351,7 @@ Este informe formaliza el cierre del proyecto, registra la versión entregada y 
 | DT-05  | Resuelto: el backend impide borrar la propia cuenta y al último administrador (TT-001).                       | Revisión del código | —                               |               |              |                      |
 | DT-06  | Resuelto: límite de intentos de inicio de sesión y de recuperación de contraseña; CORS restringido a ORIGEN_FRONTEND. | Revisión del código | Fuerza bruta y exposición en producción.                       |               |              |                      |
 | DT-07  | Resuelta en parte: token en sessionStorage (termina al cerrar la pestaña) y revocación al restablecer la contraseña o eliminar el usuario; sigue expuesto ante XSS mientras la pestaña esté abierta (mitigado con la CSP). | Revisión del código | Exposición ante XSS.                                           |               |              |                      |
-| DT-08  | Resuelto: 93 pruebas unitarias, ciclo de integración y GitHub Actions (.github/workflows/ci.yml). | Revisión del código | —                      |               |              |                      |
+| DT-08  | Resuelto: 95 pruebas unitarias, ciclo de integración y GitHub Actions (.github/workflows/ci.yml). | Revisión del código | —                      |               |              |                      |
 | DT-09  | Navegación por estado, sin React Router.                                               | Revisión del código | Pantallas sin URL propia.                                      |               |              |                      |
 | DT-10  | Esquema creado con init.sql, sin migraciones; no borra datos y se vuelve a ejecutar en cada cambio de esquema. | Revisión del código | Actualizar una base con datos exige scripts manuales.          |               |              |                      |
 | DT-11  | Resuelto: desplegado en Vercel y Railway (PR #59 a #62).                                  | Revisión del código | —                                        |               |              |                      |

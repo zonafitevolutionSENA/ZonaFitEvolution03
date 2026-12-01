@@ -26,6 +26,7 @@
 | 1.2 | 22/11/2026 | Hosting definido y en uso: frontend en Vercel, API y MySQL en Railway; viabilidad económica, dependencias y pendientes actualizados | Juan Diego Mejía Llano |  |  |
 | 1.3 | 22/11/2026 | Introducciones propias en contexto, justificación, beneficios, alcance y MVP en lugar de las instrucciones de la plantilla | Juan Diego Mejía Llano |  |  |
 | 1.4 | 23/11/2026 | Lista de verificación de calidad diligenciada | Juan Diego Mejía Llano |  |  |
+| 1.5 | 01/12/2026 | Pendiente PEN-03 cerrado: costo final del hosting (Railway Hobby y Vercel gratuito); viabilidad económica con el plan Hobby activo | Juan Diego Mejía Llano |  |  |
 
 ### Aprobaciones
 
@@ -584,7 +585,7 @@ Limitaciones o excepciones a esta autoridad:
 | ------------- | ------------ | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------- | ---------------- |
 | Técnica       | Viable       | Stack conocido y arquitectura implementada.                                                                |                                               |                              |                  |
 | Operativa     | Viable       | La recepción usa el sistema desde el navegador.                                                            |                                               |                              |                  |
-| Económica     | Viable | Hosting en Railway (plan Hobby, unos 5 USD al mes) y Vercel (plan gratuito).                                                                             | Pasar Railway al plan Hobby antes de que venza la prueba (10/12/2026).        | Liliana Sofía Panesso Méndez |                  |
+| Económica     | Viable | Hosting en Railway (plan Hobby, unos 5 USD al mes) y Vercel (plan gratuito).                                                                             | Plan Hobby de Railway activo desde el 24/11/2026.        | Liliana Sofía Panesso Méndez |                  |
 | Temporal      | Condicionada | Pruebas y despliegue concentrados en los sprints 12 y 13; el sensor AS608 quedó integrado en el sprint 11. | Congelar alcance desde el sprint 12.          | Juan Diego Mejía Llano       |                  |
 | Legal y ética | Viable       | Solo se guarda el hash de la huella.                                                                       | Formato de autorización de datos biométricos. | Liliana Sofía Panesso Méndez |                  |
 | Formativa     | Viable       | Cubre análisis, diseño, desarrollo, pruebas y despliegue.                                                  |                                               |                              |                  |
@@ -782,7 +783,7 @@ La aprobación no implica aceptación automática de cambios futuros ni compromi
 | ------ | ------------------------------------------------------------------------- | ---------------------------- | ---------------- | ----------- | ---------- |
 | PEN-01 | Evidencias del problema (EVI): registros, entrevista o datos del gimnasio | Juan Diego Mejía Llano       |                  | Alto        | Abierto    |
 | PEN-02 | Línea base de los indicadores IND-01 a IND-04                             | Liliana Sofía Panesso Méndez |                  | Medio       | Abierto    |
-| PEN-03 | Costo final del hosting (proveedor definido: Railway y Vercel)                       | Liliana Sofía Panesso Méndez |                  | Medio       | Abierto    |
+| PEN-03 | Costo final del hosting: Railway plan Hobby, 5 USD al mes con 5 USD de uso incluidos; Vercel plan gratuito | Liliana Sofía Panesso Méndez |                  | Medio       | Cerrado    |
 | PEN-04 | Firmas de autorización del proyecto                                       | Juan Diego Mejía Llano       |                  | Alto        | Abierto    |
 
 ## Anexo D. Guía breve para el instructor o evaluador

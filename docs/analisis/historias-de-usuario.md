@@ -391,6 +391,30 @@
 | Estado | Terminada |
 | Evidencia de aceptación | Pull Requests en GitHub, npm test (93 pruebas) y despliegue en producción |
 
+**HU-017 – Ingreso manual por cédula en la pantalla de ingreso**
+
+| **Campo**                    | **Contenido** |
+| ---------------------------- | ------------- |
+| ID y título                  | HU-017 – Ingreso manual por cédula en la pantalla de ingreso |
+| Épica / funcionalidad | EP-003 / FEAT-007 |
+| Narrativa | Como recepcionista, quiero validar el ingreso de un socio digitando su cédula cuando su huella no se lee o el lector no responde, para que un socio vigente no se quede sin entrar. |
+| Contexto y problema | Una huella gastada, un dedo mal puesto o el lector desconectado dejaban al socio sin forma de validar su ingreso en la pantalla. |
+| Valor esperado | Ingreso con las mismas reglas que la huella y constancia en el historial de que fue por cédula. |
+| Actor principal | ACT-02 Empleado (recepción) |
+| Requisitos relacionados | RF-012, RF-003 |
+| Reglas relacionadas | RN-002, RN-009, RN-010, RN-015 |
+| Prioridad | Should |
+| Estimación | 3 puntos de historia |
+| Dependencias | HU-006 |
+| Riesgos | Que el socio digite la cédula de otra persona (por eso la digita la recepción). |
+| Prototipo relacionado | UI-06 |
+| Criterios de aceptación | CA-HU-017-01 a CA-HU-017-03 |
+| Casos de prueba | CP-033, CP-034 |
+| Versión / iteración objetivo | MVP – cierre (CR-012) |
+| Responsable de validación | Liliana Sofía Panesso Méndez (Product Owner) |
+| Estado | Terminada |
+| Evidencia de aceptación | Pull Request en GitHub y npm test (95 pruebas) |
+
 ### 6.2 Redacción efectiva
 
 | **Problema frecuente**                  | **Corrección recomendada**                                                                   |
@@ -451,6 +475,9 @@
 | CA-HU-016-01 | HU-016       | Sin aceptar los términos el cliente no se registra.                                   | Error    | Alta          | CP-031               |
 | CA-HU-016-02 | HU-016       | Las fechas de aceptación de términos y avisos quedan guardadas.                       | Éxito    | Alta          | CP-031               |
 | CA-HU-016-03 | HU-016       | Los avisos se pueden autorizar o retirar al editar; un cliente anterior debe aceptar los términos primero. | Éxito | Media | CP-032 |
+| CA-HU-017-01 | HU-017       | Tras 3 lecturas seguidas de huella no reconocida o 30 s sin lector se abre el formulario de cédula. | Éxito | Media | CP-033 |
+| CA-HU-017-02 | HU-017       | Con una cédula registrada se aplican las mismas reglas que con la huella y el historial lo marca «Por cédula:». | Éxito | Alta | CP-033 |
+| CA-HU-017-03 | HU-017       | Una cédula con formato inválido o no registrada se rechaza; la respuesta nunca muestra la cédula. | Error | Alta | CP-033, CP-034 |
 
 ### 7.2 Formato Given / When / Then
 
@@ -469,6 +496,8 @@
 | ESC-HU-014-02    | Código vencido     | un código pedido hace 11 minutos                   | lo escribe                                | se muestra «El código no es válido o ya venció. Solicita uno nuevo.» | RN-016 |
 | ESC-HU-015-01    | Aviso enviado      | un cliente con Mensualidad que vence en 7 días y avisos autorizados | corre la tarea de las 8:00 | recibe un correo y no vuelve a recibirlo por esa membresía | RN-018 |
 | ESC-HU-016-01    | Sin términos       | un Empleado registrando a un cliente               | guarda sin marcar la casilla de términos  | se muestra el error de la casilla y no se registra           | RN-019             |
+| ESC-HU-017-01    | Ingreso por cédula | un socio con membresía activa cuya huella falló 3 veces | la recepción digita su cédula       | el acceso se permite y el historial registra «Por cédula: …» | RN-009, RN-010     |
+| ESC-HU-017-02    | Cédula inválida    | el formulario de ingreso por cédula abierto        | se digitan menos de 6 dígitos             | se muestra el error del campo y no se consulta la API        | —                  |
 
 ### 7.3 Cobertura mínima de criterios
 
