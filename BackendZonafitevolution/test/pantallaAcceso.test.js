@@ -83,6 +83,40 @@ test('pantalla de ingreso local', async (contexto) => {
     await cancelada;
     assert.equal((await solicitud).name, 'AbortError');
   });
+
+  await contexto.test('ingreso por cédula: solo origen local y sin exponer la cédula', async (prueba) => {
+    const porCedula = prueba.mock.method(accesoFisicoService, 'validarPorCedula', async (cedula) => {
+      assert.equal(cedula, '123456');
+      return {
+        cliente: { id: 1, nombre: 'Cliente Prueba', cedula: '123456', tiene_huella: false },
+        permitido: true,
+        motivo: 'Membresía activa y vigente'
+      };
+    });
+    const externo = await fetch(`${base}/pantalla/cedula`, {
+      method: 'POST', headers: { Origin: 'https://externo.example', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cedula: '123456' })
+    });
+    assert.equal(externo.status, 403);
+    assert.equal(porCedula.mock.callCount(), 0);
+
+    const respuesta = await fetch(`${base}/pantalla/cedula`, {
+      method: 'POST', headers: cabeceras, body: JSON.stringify({ cedula: '123456' })
+    });
+    assert.equal(respuesta.status, 200);
+    assert.deepEqual(await respuesta.json(), {
+      cliente: { nombre: 'Cliente Prueba' }, permitido: true, motivo: 'Membresía activa y vigente', tiene_huella: false
+    });
+  });
+
+  await contexto.test('ingreso por cédula: rechaza una cédula con formato inválido', async () => {
+    for (const cedula of ['', '12a456', '123', '1234567890123456', undefined]) {
+      const respuesta = await fetch(`${base}/pantalla/cedula`, {
+        method: 'POST', headers: cabeceras, body: JSON.stringify({ cedula })
+      });
+      assert.equal(respuesta.status, 400, `cédula ${cedula}`);
+    }
+  });
 });
 
 test('el sensor exige retirar el dedo y admite cancelar la espera', async (prueba) => {

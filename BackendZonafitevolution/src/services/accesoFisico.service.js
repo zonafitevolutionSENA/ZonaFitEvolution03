@@ -1,5 +1,6 @@
 const biometriaService = require('./biometria.service');
 const membresiaRepository = require('../repositories/membresia.repository');
+const clienteRepository = require('../repositories/cliente.repository');
 const registroAccesoRepository = require('../repositories/registroAcceso.repository');
 const obtenerEstado = require('../estadosAcceso/estadoAcceso.factory');
 const ErrorDominio = require('../utils/errores');
@@ -10,6 +11,8 @@ const { esTiquetera } = require('../estadosAcceso/estadoActivo');
 const VENTANA_MISMO_INGRESO_MIN = 30;
 // Meses que se conserva el historial de accesos (DAT-05)
 const RETENCION_HISTORIAL_MESES = 3;
+// Misma regla de la cédula que el registro de clientes: solo números, de 6 a 15 dígitos
+const REGEX_CEDULA = /^\d{6,15}$/;
 
 async function validarAcceso({ signal } = {}) {
   let cliente;
@@ -30,7 +33,37 @@ async function validarAcceso({ signal } = {}) {
   }
 
   if (signal?.aborted) throw new ErrorDominio('Lectura cancelada', 499);
+  return evaluarIngreso(cliente, { signal });
+}
 
+// Contingencia cuando la huella falla o el lector no responde: la recepción digita la cédula del socio
+// en la pantalla de ingreso. Se aplican las mismas reglas que con la huella.
+async function validarPorCedula(cedula) {
+  const valor = String(cedula ?? '').trim();
+  if (!REGEX_CEDULA.test(valor)) throw new ErrorDominio('La cédula debe tener entre 6 y 15 dígitos', 400);
+
+  const cliente = await clienteRepository.obtenerPorCedula(valor);
+  if (!cliente) {
+    await registroAccesoRepository.crear({
+      cliente_id: null,
+      resultado: 'denegado',
+      motivo: 'Por cédula: cédula no registrada'
+    });
+    throw new ErrorDominio('Cédula no registrada', 404);
+  }
+  return evaluarIngreso(cliente, { origen: 'cedula' });
+}
+
+// Reglas de ingreso comunes a la huella y a la cédula: estado de la membresía, un ingreso por día y tiquetera.
+// `origen: 'cedula'` marca el registro del historial como ingreso manual.
+async function evaluarIngreso(cliente, { signal, origen } = {}) {
+  // Quien entra por huella ya la tiene registrada; por cédula se consulta (para invitar a registrarla)
+  const datosCliente = {
+    id: cliente.id,
+    nombre: cliente.nombre,
+    cedula: cliente.cedula,
+    tiene_huella: origen === 'cedula' ? Boolean(cliente.tiene_huella) : true
+  };
   const membresia = await membresiaRepository.obtenerUltimaPorCliente(cliente.id);
   if (signal?.aborted) throw new ErrorDominio('Lectura cancelada', 499);
   const estado = obtenerEstado(membresia);
@@ -47,7 +80,7 @@ async function validarAcceso({ signal } = {}) {
   }
   if (ingresoDeHoy && ingresoDeHoy.minutos < VENTANA_MISMO_INGRESO_MIN) {
     return {
-      cliente: { id: cliente.id, nombre: cliente.nombre, cedula: cliente.cedula },
+      cliente: datosCliente,
       permitido: true,
       motivo: `Ingreso ya registrado hoy a las ${ingresoDeHoy.hora}`
     };
@@ -98,11 +131,11 @@ async function validarAcceso({ signal } = {}) {
   await registroAccesoRepository.crear({
     cliente_id: cliente.id,
     resultado: evaluacion.permitido ? 'permitido' : 'denegado',
-    motivo: evaluacion.motivo
+    motivo: origen === 'cedula' ? `Por cédula: ${evaluacion.motivo}` : evaluacion.motivo
   });
 
   return {
-    cliente: { id: cliente.id, nombre: cliente.nombre, cedula: cliente.cedula },
+    cliente: datosCliente,
     permitido: evaluacion.permitido,
     motivo: evaluacion.motivo,
     ...detalle
@@ -119,6 +152,7 @@ async function depurarHistorial() {
 
 module.exports = {
   validarAcceso,
+  validarPorCedula,
   obtenerHistorialReciente,
   depurarHistorial,
   RETENCION_HISTORIAL_MESES
