@@ -18,6 +18,7 @@
 | 1.8 | 24/11/2026 | Restablecimiento de la contraseña con un código al correo, sesión que termina al cerrar la pestaña, casillas de términos y avisos al registrar clientes, aviso de vencimiento por correo, botón de regreso y mensajes MSG-16 a MSG-21 | Juan Diego Mejía Llano |  |  | Borrador |
 | 1.9 | 24/11/2026 | Versión v1.1.0 del sistema | Juan Diego Mejía Llano |  |  | Borrador |
 | 1.10 | 01/12/2026 | Ingreso manual por cédula en la pantalla de ingreso (PRU-05) y mensajes MSG-13, MSG-22 y MSG-23 | Juan Diego Mejía Llano |  |  | Borrador |
+| 1.11 | 01/12/2026 | Botón para mostrar u ocultar la contraseña y «Volver al inicio de sesión» en la recuperación de acceso | Juan Diego Mejía Llano |  |  | Borrador |
 
 ### Aprobaciones
 
@@ -141,7 +142,7 @@ Este manual explica cómo utilizar el sistema de acuerdo con los roles y funcion
 
 2.  Escriba su correo en «Correo».
 
-3.  Escriba la contraseña.
+3.  Escriba la contraseña. Para revisar lo que escribió pulse el ícono del ojo («Mostrar contraseña»); púlselo otra vez para ocultarla.
 
 4.  Seleccione «Iniciar sesión».
 
@@ -151,19 +152,20 @@ Este manual explica cómo utilizar el sistema de acuerdo con los roles y funcion
 | ---------------- | ------------------------------------------------------------ | ----------------------------------------- |
 | Usuario / correo | Correo del usuario del personal.                             | Formato de correo válido.                 |
 | Contraseña       | Contraseña asignada.                                         | Obligatoria.                              |
+| Mostrar / ocultar contraseña | Ícono del ojo dentro del campo de contraseña. | Muestra u oculta lo escrito; no envía nada. |
 | Iniciar sesión   | Envía las credenciales.                                      | Se bloquea mientras se valida.            |
 | ¿Olvidaste tu contraseña? | Abre la recuperación con un código al correo (5.2). | — |
 | Recordar sesión  | La sesión se conserva al recargar mientras la pestaña siga abierta; al cerrar la pestaña o el navegador hay que volver a iniciar sesión (máximo 8 horas). | No hay casilla; cerrar sesión la termina. |
 
 ### 5.2 Recuperación de acceso
 
-6.  En la pantalla de inicio de sesión pulse «¿Olvidaste tu contraseña?», escriba el correo de su cuenta y pulse «Enviar código». El sistema muestra «Si el correo está registrado, te enviamos un código de verificación. Revisa tu bandeja de entrada y la carpeta de spam.»
+6.  En la pantalla de inicio de sesión pulse «¿Olvidaste tu contraseña?», escriba el correo de su cuenta y pulse «Enviar código». El sistema muestra «Si el correo está registrado, te enviamos un código de verificación. Revisa tu bandeja de entrada y la carpeta de spam.» En cualquiera de los pasos puede pulsar «Volver al inicio de sesión» para cancelar y regresar a la pantalla de inicio.
 
 7.  Abra el correo «Zona Fit Evolution» y copie el código de 6 dígitos. Vence en 10 minutos y sirve una sola vez.
 
 8.  En «Verifica tu identidad» escriba el código en «Código de 6 dígitos» y pulse «Verificar código». Si no le llegó, pulse «Reenviar código» cuando termine la cuenta regresiva. Con 5 códigos incorrectos debe pedir uno nuevo.
 
-9.  En «Nueva contraseña» escriba una contraseña de 8 caracteres o más, con letras y números y sin espacios, distinta de la anterior; repítala en «Confirmar contraseña» y pulse «Guardar contraseña».
+9.  En «Nueva contraseña» escriba una contraseña de 8 caracteres o más, con letras y números y sin espacios, distinta de la anterior; repítala en «Confirmar contraseña» y pulse «Guardar contraseña». El ícono del ojo de cada campo muestra u oculta lo escrito.
 
 10. El sistema muestra «Contraseña actualizada. Ya puedes iniciar sesión con la nueva contraseña.», cierra las sesiones que tuviera abiertas en otros equipos y le envía un correo avisando del cambio. Inicie sesión con la nueva contraseña.
 
@@ -595,7 +597,7 @@ Las capturas se tomaron de la aplicación con datos ficticios; los nombres de bo
 | 1.0 (v1.0.0) | 23/11/2026 | Versión de la entrega | — | — |
 | 1.1 (v1.1.0) | 24/11/2026 | «¿Olvidaste tu contraseña?», casillas de términos y avisos en Clientes, aviso de vencimiento por correo, botón de regreso y sesión que termina al cerrar la pestaña | Bajo | Pedir la autorización de avisos a los clientes ya registrados |
 | 1.10 | 01/12/2026 | Ingreso por cédula en la pantalla de ingreso cuando la huella falla 3 veces o el lector no responde | Bajo | La recepción digita la cédula del socio cuando la pantalla lo pida |
-|             |           |                                      |             |                      |
+| 1.11 | 01/12/2026 | Botón para mostrar u ocultar la contraseña e inicio de sesión accesible desde cada paso de la recuperación («Volver al inicio de sesión») | Bajo | — |
 
 <table>
 <tbody>
