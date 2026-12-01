@@ -32,6 +32,7 @@
 | 1.6 | 23/11/2026 | Lista de verificación final diligenciada | Juan Diego Mejía Llano |  |
 | 1.7 | 23/11/2026 | 50 pruebas unitarias | Juan Diego Mejía Llano |  |
 | 1.8 | 24/11/2026 | Historias HU-014 (restablecer contraseña), HU-015 (aviso de vencimiento) y HU-016 (consentimientos), casos de uso CU-008 y CU-009 con sus diagramas, funcionalidades FEAT-013 y FEAT-014, cambios CR-010 y CR-011 y 93 pruebas | Juan Diego Mejía Llano |  |
+| 1.9 | 01/12/2026 | Historia HU-017 (ingreso por cédula), flujo alternativo A2 de CU-004 y cambio CR-012 | Juan Diego Mejía Llano |  |
 
 ### Registro de aprobaciones
 
@@ -158,7 +159,7 @@ El documento organiza el trabajo funcional del producto, preserva la relación c
 | FEAT-004 | Catálogo de planes                             | EP-002    | Tarifas ajustables sin cambiar el código.              | RF-002                             | Alta          | MVP         |
 | FEAT-005 | Asignación y renovación de membresías          | EP-002    | Renovación rápida sin perder días pagados.             | RF-005                             | Media         | MVP         |
 | FEAT-006 | Registro biométrico                            | EP-003    | Ingreso sin tarjetas.                                  | RF-004                             | Media         | MVP         |
-| FEAT-007 | Validación de acceso                           | EP-003    | Solo ingresan socios vigentes.                         | RF-003                             | Alta          | MVP         |
+| FEAT-007 | Validación de acceso                           | EP-003    | Solo ingresan socios vigentes.                         | RF-003, RF-012                     | Alta          | MVP         |
 | FEAT-008 | Historial de accesos                           | EP-003    | Auditoría de ingresos.                                 | RF-008                             | Media         | MVP         |
 | FEAT-009 | Registro de pagos y resumen financiero         | EP-004    | Ingresos reales por cliente.                           | RF-006                             | Alta          | MVP         |
 | FEAT-010 | Comprobante digital de pago                    | EP-004    | Soporte de pago para el cliente.                       | RF-006                             | Baja          | MVP / V1.1  |
@@ -220,6 +221,7 @@ El documento organiza el trabajo funcional del producto, preserva la relación c
 | 24        | HU-014 | Historia | Restablecer la contraseña con un código al correo                     | EP-001             | Alto      | Should        | 5 pts          | HU-002, INT-03         | Terminada (CR-011)                                | MVP         |
 | 25        | HU-016 | Historia | Registrar los consentimientos del cliente                             | EP-001             | Alto      | Must          | 2 pts          | HU-001                 | Terminada (CR-010)                                | MVP         |
 | 26        | HU-015 | Historia | Aviso de vencimiento por correo                                       | EP-002             | Medio     | Should        | 3 pts          | HU-016, INT-03         | Terminada (CR-010)                                | MVP         |
+| 27        | HU-017 | Historia | Ingreso manual por cédula en la pantalla de ingreso                   | EP-003             | Medio     | Should        | 3 pts          | HU-006                 | Terminada (CR-012)                                | MVP         |
 
 ### 5.2 Estados recomendados
 
@@ -362,6 +364,7 @@ Se mantienen en [`analisis/casos-de-uso.md`](analisis/casos-de-uso.md).
 | CR-009 | STK-01 Propietario | RNF-007 se limita a Chrome (computador, tablet y celular); Edge y Firefox quedan fuera del alcance de la verificación. | RNF-007, HU-012 | Alcance | Aprobado | Juan Diego Mejía Llano | 23/11/2026 |
 | CR-010 | STK-01 Propietario | Aviso por correo 7 días antes del vencimiento (un solo aviso, planes de 15 días o más) y consentimientos del cliente al registrarse. | HU-015, HU-016, CU-002, CU-009, RF-010, RF-011 | Alcance | Aprobado | Juan Diego Mejía Llano | 24/11/2026 |
 | CR-011 | Equipo de desarrollo | Recuperación de contraseña por código al correo con cierre de sesiones; envío por Brevo (Railway bloquea el SMTP). | HU-014, CU-008, RF-009 | Alcance y seguridad | Aprobado | Liliana Sofía Panesso Méndez | 24/11/2026 |
+| CR-012 | Equipo de desarrollo | Ingreso manual por cédula en la pantalla de ingreso cuando la huella falla 3 veces o el lector no responde; la cédula la digita la recepción. | HU-017, CU-004, RF-012 | Alcance | Aprobado | Juan Diego Mejía Llano | 01/12/2026 |
 
 ### 13.2 Reglas de actualización
 
@@ -399,10 +402,11 @@ Se mantienen en [`analisis/casos-de-uso.md`](analisis/casos-de-uso.md).
 | HU-014      | RF-009                 | RN-016, RN-017                 | ACT-01, ACT-02 | UI-10                | FEAT-013             | CP-023 a CP-028                 | MVP         | Terminada                   |
 | HU-015      | RF-010                 | RN-018                         | ACT-05         | Correo               | FEAT-014             | CP-029, CP-030                  | MVP         | Terminada                   |
 | HU-016      | RF-011                 | RN-019                         | ACT-01, ACT-02 | UI-03                | FEAT-014             | CP-031, CP-032                  | MVP         | Terminada                   |
+| HU-017      | RF-012                 | RN-002, RN-009, RN-010, RN-015 | ACT-02         | UI-06                | FEAT-007             | CP-033, CP-034                  | MVP         | Terminada                   |
 | CU-001      | RF-007                 | RN-011                         | ACT-01, ACT-02 | UI-01                | —                    | CP-016, CP-017                  | MVP         | Implementado                |
 | CU-002      | RF-001                 | RN-001, RN-007                 | ACT-01, ACT-02 | UI-03                | —                    | CP-001 a CP-003                 | MVP         | Implementado                |
 | CU-003      | RF-002                 | RN-006                         | ACT-01         | UI-04                | —                    | CP-004 a CP-006                 | MVP         | Implementado                |
-| CU-004      | RF-003, RF-004, RF-008 | RN-002, RN-009, RN-010         | ACT-02, ACT-03 | UI-06, UI-07; INT-01 | —                    | CP-007 a CP-009                 | MVP         | Implementado (sensor AS608) |
+| CU-004      | RF-003, RF-004, RF-008, RF-012 | RN-002, RN-009, RN-010         | ACT-02, ACT-03 | UI-06, UI-07; INT-01 | —                    | CP-007 a CP-009, CP-033, CP-034 | MVP         | Implementado (sensor AS608) |
 | CU-005      | RF-005, RF-006         | RN-003, RN-004, RN-005, RN-006 | ACT-01, ACT-02 | UI-05                | —                    | CP-012 a CP-014                 | MVP         | Implementado                |
 | CU-006      | RF-007                 | RN-011, RN-012                 | ACT-01         | UI-08                | —                    | CP-018                          | MVP         | Implementado                |
 | CU-007      | RF-006                 | RN-004, RN-011                 | ACT-01         | UI-09                | —                    | CP-014, CP-015                  | MVP         | Implementado parcialmente   |
@@ -439,6 +443,7 @@ Se mantienen en [`analisis/casos-de-uso.md`](analisis/casos-de-uso.md).
 | HU-014       | MVP         | Liliana Sofía Panesso Méndez | Aceptada / Devuelta |           |                             |
 | HU-015       | MVP         | Liliana Sofía Panesso Méndez | Aceptada / Devuelta |           |                             |
 | HU-016       | MVP         | Liliana Sofía Panesso Méndez | Aceptada / Devuelta |           |                             |
+| HU-017       | MVP         | Liliana Sofía Panesso Méndez | Aceptada / Devuelta |           |                             |
 | CU-001       | MVP         | Liliana Sofía Panesso Méndez | Aprobado / Devuelto |           |                             |
 | CU-002       | MVP         | Liliana Sofía Panesso Méndez | Aprobado / Devuelto |           |                             |
 | CU-003       | MVP         | Liliana Sofía Panesso Méndez | Aprobado / Devuelto |           |                             |

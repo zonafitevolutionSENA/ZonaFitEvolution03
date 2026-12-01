@@ -31,6 +31,7 @@
 | 1.5 | 23/11/2026 | CR-008 implementado en todos los planes (RN-015) y CR-009: RNF-007 verificado en Chrome | Juan Diego Mejía Llano |  |
 | 1.6 | 23/11/2026 | Lista de verificación diligenciada | Juan Diego Mejía Llano |  |
 | 1.7 | 24/11/2026 | RF-009 (restablecer contraseña), RF-010 (aviso de vencimiento por correo) y RF-011 (consentimientos), reglas RN-016 a RN-019, actores ACT-05 y ACT-06, integración INT-03 (Brevo), retención de 3 meses del historial, anonimización y CR-010 y CR-011 | Juan Diego Mejía Llano |  |
+| 1.8 | 01/12/2026 | RF-012 (validar el ingreso por cédula en la pantalla de ingreso) y CR-012 | Juan Diego Mejía Llano |  |
 
 ### Registro de aprobaciones
 
@@ -249,6 +250,7 @@ El documento define qué debe hacer el producto, bajo qué restricciones debe op
 | RF-009 | Restablecer contraseña     | Seguridad y personal | ACT-01, ACT-02                      | Alta          | Implementado                     | MVP         |
 | RF-010 | Avisar el vencimiento por correo | Membresías     | ACT-05 (sistema)                    | Media         | Implementado                     | MVP         |
 | RF-011 | Registrar consentimientos del cliente | Clientes  | ACT-01, ACT-02                      | Alta          | Implementado                     | MVP         |
+| RF-012 | Validar el ingreso por cédula | Control de acceso | ACT-02                              | Alta          | Implementado                     | MVP         |
 
 ### 5.2 Ficha detallada de requisito funcional
 
@@ -527,6 +529,31 @@ El documento define qué debe hacer el producto, bajo qué restricciones debe op
 | Responsable de validación      | Liliana Sofía Panesso Méndez (Product Owner) |
 | Estado                         | Implementado |
 
+**RF-012 – Validar el ingreso por cédula**
+
+| **Campo**                      | **Contenido** |
+| ------------------------------ | ------------- |
+| ID y nombre                    | RF-012 – Validar el ingreso por cédula |
+| Descripción                    | El sistema debe permitir que la recepción valide el ingreso de un socio digitando su cédula en la pantalla de ingreso cuando la huella no se puede validar. |
+| Fuente                         | STK-01 / OBJ-01, OBJ-04 (CR-012) |
+| Justificación                  | Que un socio vigente pueda entrar aunque su huella no se lea o el lector no responda, sin dejar de controlar la vigencia. |
+| Actor principal                | ACT-02 Empleado (recepción); la cédula nunca la digita el cliente |
+| Precondiciones                 | Pantalla de ingreso autorizada (X-Pantalla-Token); cliente registrado. |
+| Disparador                     | Tres lecturas seguidas de huella no reconocida (el contador vuelve a cero tras 2 minutos sin fallos) o el lector lleva 30 s sin conectarse. |
+| Entradas                       | Cédula del socio (solo números, de 6 a 15 dígitos). |
+| Procesamiento / comportamiento | Valida el formato en el navegador y en el servidor, busca al cliente por cédula y aplica las mismas reglas que la huella: estado de la membresía, un ingreso por día y tiquetera. Registra el intento en el historial con el prefijo «Por cédula:». Mientras el formulario está abierto el sensor no lee; si nadie escribe en 30 s, vuelve al lector. |
+| Salidas                        | Acceso permitido o denegado con su motivo y solo el nombre del socio (nunca la cédula); si el socio no tiene huella, se le invita a registrarla. |
+| Postcondiciones                | El intento queda en el historial de accesos marcado como ingreso por cédula. |
+| Excepciones                    | Cédula con formato inválido (400); cédula no registrada (404, se registra el intento denegado); petición sin el token de la pantalla (403). |
+| Reglas de negocio asociadas    | RN-002, RN-009, RN-010, RN-015 |
+| Dependencias                   | RF-001, RF-003 |
+| Prioridad                      | Should / Alta |
+| Versión objetivo               | MVP |
+| Criterios de aceptación        | Tras 3 fallos de huella o 30 s sin lector se abre el ingreso por cédula; una cédula válida recibe el mismo resultado que con la huella; una cédula inválida o no registrada se rechaza; la respuesta no expone la cédula. |
+| Método de verificación         | Prueba (CP-033, CP-034) |
+| Responsable de validación      | Liliana Sofía Panesso Méndez (Product Owner) |
+| Estado                         | Implementado |
+
 ### 5.3 Patrones de redacción
 
 | **Evitar**                            | **Preferir**                                                                                                                    |
@@ -564,6 +591,8 @@ Los criterios pueden expresarse como lista verificable o en formato Given/When/T
 | RF-010           | Flujo exitoso        | un cliente con plan mensual que vence en 7 días y avisos autorizados | corre la tarea de las 8:00              | recibe un solo correo con la fecha de fin |
 | RF-010           | Ya renovó            | un cliente con una membresía pendiente             | corre la tarea                                          | no recibe aviso |
 | RF-011           | Sin términos         | un Empleado registrando un cliente                 | no marca la casilla de términos                         | el registro se rechaza con el mensaje de la casilla |
+| RF-012           | Flujo exitoso        | un socio con membresía activa cuya huella falló 3 veces | la recepción digita su cédula                    | el acceso se permite y el historial lo marca «Por cédula:» |
+| RF-012           | Cédula no registrada | una cédula que no pertenece a ningún cliente       | la recepción la digita                                  | se muestra «No hay ningún cliente registrado con esa cédula» y el intento queda registrado |
 
 ## 6\. Requisitos no funcionales
 
@@ -1003,12 +1032,13 @@ Las reglas de negocio se centralizan aquí para evitar que aparezcan con version
 | RF-009 | A         | A            | M          | M            | RF-007, INT-03   | Should              | MVP         |
 | RF-010 | M         | M            | B          | M            | RF-011, INT-03   | Should              | MVP         |
 | RF-011 | A         | A            | B          | B            | RF-001           | Must                | MVP         |
+| RF-012 | A         | M            | M          | B            | RF-001, RF-003   | Should              | MVP         |
 
 ### 11.3 Roadmap de requisitos
 
 | **Versión / hito**        | **Objetivo**                                                      | **RF incluidos**                                                   | **RNF críticos**                   | **Criterio de salida**                                                       |
 | ------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------- | ---------------------------------------------------------------------------- |
-| MVP (v1.0.0 – 12/12/2026) | Sistema web funcional para controlar membresías, accesos y pagos. | RF-001 a RF-011 | RNF-001, RNF-003, RNF-004, RNF-006 | Flujos críticos demostrados en la sustentación y pruebas críticas aprobadas. |
+| MVP (v1.0.0 – 12/12/2026) | Sistema web funcional para controlar membresías, accesos y pagos. | RF-001 a RF-012 | RNF-001, RNF-003, RNF-004, RNF-006 | Flujos críticos demostrados en la sustentación y pruebas críticas aprobadas. |
 | V1.1                      | Apertura automática de la puerta y soporte de pago.               | Apertura con relé y electroimán (por definir), comprobante digital | RNF-003, RNF-004                   | Apertura de puerta integrada y probada en el gimnasio.                       |
 | V2.0                      | Por definir con el propietario.                                   | Por definir                                                        | Por definir                        | Por definir                                                                  |
 
@@ -1057,6 +1087,7 @@ Las reglas de negocio se centralizan aquí para evitar que aparezcan con version
 | CR-009 | 23/11/2026 | RNF-007 se limita a Chrome (computador, tablet y celular); Edge y Firefox quedan fuera del alcance de la verificación. | RNF-007, UX-02 | Aprobado | Juan Diego Mejía Llano | MVP |
 | CR-010 | 24/11/2026 | Aviso por correo 7 días antes del vencimiento (un solo aviso, planes de 15 días o más, tiqueteras incluidas) y consentimientos del cliente al registrarse: términos y tratamiento de datos (obligatorio) y avisos por correo (opcional). Los clientes ya registrados no reciben avisos hasta autorizarlos. | RF-010, RF-011, RN-018, RN-019, INT-03 | Aprobado e implementado | Juan Diego Mejía Llano | MVP |
 | CR-011 | 24/11/2026 | Recuperación de contraseña del personal por código al correo (dos pasos) con cierre de las sesiones abiertas; el envío pasa a Brevo porque Railway bloquea el SMTP. | RF-009, RN-016, RN-017, INT-03 | Aprobado e implementado | Liliana Sofía Panesso Méndez | MVP |
+| CR-012 | 01/12/2026 | Ingreso manual por cédula en la pantalla de ingreso: tras 3 lecturas seguidas de huella no reconocida o 30 s sin lector, la recepción digita la cédula del socio; se aplican las mismas reglas que con la huella y el historial lo marca «Por cédula:». | RF-003, RF-012, CU-004 | Aprobado e implementado | Juan Diego Mejía Llano | MVP |
 
 ## 13\. Trazabilidad y cobertura
 
@@ -1086,6 +1117,7 @@ Las reglas de negocio se centralizan aquí para evitar que aparezcan con version
 | RF-009     | OBJ-03 / STK-01         | RN-016, RN-017         | HU-014 / CU-008         | UI-10        | recuperacion.service.js, correo.service.js | CP-023 a CP-028       | npm test (24/11/2026)                      | Implementado |
 | RF-010     | OBJ-01 / STK-01         | RN-018                 | HU-015 / CU-009         | Correo       | avisoMembresia.service.js, avisos.job.js  | CP-029, CP-030         | npm test (24/11/2026)                      | Implementado |
 | RF-011     | OBJ-01 / STK-01         | RN-019                 | HU-016 / CU-002         | UI-03        | cliente.service.js                        | CP-031, CP-032         | npm test (24/11/2026)                      | Implementado |
+| RF-012     | OBJ-01, OBJ-04 / STK-01 | RN-002, RN-009, RN-010, RN-015 | HU-017 / CU-004 | UI-06 | accesoFisico.service.js, PantallaIngreso.jsx | CP-033, CP-034 | npm test (01/12/2026) | Implementado |
 | RNF-001    | STK-01, STK-04          | RN-008, RN-011         | HU-010                  | —            | auth.middleware.js, rol.middleware.js     | CP-020, CP-021         | Pendiente                                  | Implementado |
 
 ### 13.3 Reglas de cobertura

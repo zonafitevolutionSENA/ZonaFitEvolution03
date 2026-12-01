@@ -36,6 +36,7 @@
 | 2.5 | 23/11/2026 | Lista de verificación diligenciada | Juan Diego Mejía Llano |  |
 | 2.6 | 23/11/2026 | Contrato OpenAPI de la API y 50 pruebas unitarias | Juan Diego Mejía Llano |  |
 | 2.7 | 24/11/2026 | Recuperación de contraseña (API-24 a API-26), revocación de sesiones, sesión en sessionStorage, envío de correos con Brevo (INT-003), aviso de vencimiento y consentimientos (CR-010), 9 tablas, init.sql sin DROP, retención y anonimización, cabeceras de seguridad y 93 pruebas | Juan Diego Mejía Llano |  |
+| 2.8 | 01/12/2026 | Ingreso manual por cédula desde la pantalla de ingreso (API-28, CR-012) | Juan Diego Mejía Llano |  |
 
 ### Registro de aprobaciones
 
@@ -334,7 +335,7 @@ Los diez diagramas de secuencia están en [`analisis/casos-uso/`](analisis/casos
 | Propósito                   | Decidir si un socio puede ingresar y auditar cada intento.                                                                     |
 | Responsabilidades           | Identificar la huella con el adaptador, consultar la membresía más reciente, evaluar el estado (State) y registrar el intento. |
 | Responsabilidades excluidas | Abrir la puerta (fuera del MVP, CR-005); registrar huellas (biometria.service).                                                |
-| Interfaces públicas         | POST /api/acceso-fisico/pantalla/validar (pantalla de ingreso con X-Pantalla-Token), POST /api/acceso-fisico/validar y GET /api/acceso-fisico/historial.                                                            |
+| Interfaces públicas         | POST /api/acceso-fisico/pantalla/validar y POST /api/acceso-fisico/pantalla/cedula (pantalla de ingreso con X-Pantalla-Token), POST /api/acceso-fisico/validar y GET /api/acceso-fisico/historial.                                                            |
 | Dependencias entrantes      | accesoFisico.controller (rutas con verificarToken y permitirRoles; la pantalla usa soloPantallaAutorizada y un límite de 30 lecturas por minuto).                                                            |
 | Dependencias salientes      | CMP-06 adaptador del lector, membresia.repository, registroAcceso.repository.                                                  |
 | Datos gestionados           | registros\_acceso (resultado, motivo, fecha\_hora).                                                                            |
@@ -601,6 +602,7 @@ El esquema físico se crea con database/init.sql (único script, sin migraciones
 | API-25 | POST | /api/auth/recuperar/verificar | Verificar el código (5 intentos) | No | Público (20 cada 15 min) | JSON { correo, codigo } | { "tokenRestablecer" } (JWT de 10 min) / 400 con los intentos restantes |  |
 | API-26 | POST | /api/auth/recuperar/restablecer | Guardar la nueva contraseña y cerrar las sesiones abiertas | tokenRestablecer en el cuerpo | Público (10 cada 15 min) | JSON { tokenRestablecer, contrasena } | { "mensaje" } / 400 si incumple las reglas o es igual a la anterior |  |
 | API-27 | GET | /api/docs, /api/openapi.json | Documentación de la API (Swagger UI) y contrato OpenAPI 3 | No | Público | — | HTML / JSON |  |
+| API-28 | POST | /api/acceso-fisico/pantalla/cedula | Validar el ingreso por cédula desde la pantalla de ingreso (lo digita la recepción) | X-Pantalla-Token (PANTALLA\_TOKEN) | Pantalla autorizada (mismo límite que API-22) | JSON { cedula } | { cliente: { nombre }, permitido, motivo, tiene\_huella } / 400 formato inválido, 404 cédula no registrada |  |
 
 ### 9.3 Contrato de respuesta y error
 
@@ -939,6 +941,7 @@ Las decisiones relevantes deben registrarse como archivos breves y versionados e
 | RF-007 / DRV-001       | CMP-02, CMP-04  | DAT-001, DAT-002 | API-01 a API-04       | ADR-003          | CP-016 a CP-018, CP-020, CP-021 | CIC-01: CP-016 a CP-018, CP-020 y CP-021 aprobados | Implementado |
 | RF-009                 | CMP-04          | DAT-002, DAT-008 | API-24 a API-26, INT-003 | ADR-003       | CP-023 a CP-028                 | npm test (recuperacionContrasena.test.js)  | Implementado |
 | RF-010, RF-011         | CMP-04          | DAT-003, DAT-005, DAT-009 | API-05, API-06, INT-003 | —        | CP-029 a CP-032                 | npm test (avisos y consentimientos)        | Implementado |
+| RF-012                 | CMP-05          | DAT-003, DAT-005, DAT-007 | API-28           | ADR-005          | CP-033, CP-034                  | npm test (pantallaAcceso.test.js)          | Implementado |
 | RNF-005 / DRV-003      | CMP-02 a CMP-07 | —                | —                     | ADR-001, ADR-002 | Inspección                      |                                            | Implementado |
 
 ### 16.2 Criterios de aprobación técnica

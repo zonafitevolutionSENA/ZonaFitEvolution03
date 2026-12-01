@@ -32,6 +32,7 @@
 | 0.8 | 23/11/2026 | Versión liberada v1.0.0 y lista de verificación de aprobación diligenciada | Juan Diego Mejía Llano |  |
 | 0.9 | 23/11/2026 | 50 pruebas unitarias (incluida la prueba del contrato OpenAPI) | Juan Diego Mejía Llano |  |
 | 1.0 | 24/11/2026 | Casos CP-023 a CP-032 (recuperación de contraseña, cierre de sesiones, avisos de vencimiento y consentimientos), 93 pruebas unitarias con 65 % de líneas | Juan Diego Mejía Llano |  |
+| 1.1 | 01/12/2026 | Casos CP-033 y CP-034 (ingreso manual por cédula); 95 pruebas unitarias aprobadas | Juan Diego Mejía Llano |  |
 
 ### Registro de aprobaciones
 
@@ -341,6 +342,8 @@ Este documento establece la estrategia para prevenir defectos, verificar el prod
 | CP-030 | Aviso fallido no se marca y se reintenta; sin correo configurado no se envía | RF-010 / HU-015 / CU-009 | P2 | Unitaria | Ejecutado el 24/11/2026: aprobado | Sí (npm test) |  |
 | CP-031 | Registro de cliente sin aceptar términos se rechaza; con términos se guardan las fechas | RF-011 / HU-016 / CU-002 | P1 | Unitaria | Ejecutado el 24/11/2026: aprobado | Sí (npm test) |  |
 | CP-032 | Autorizar o retirar avisos al editar; cliente anterior acepta términos primero | RF-011 / HU-016 | P2 | Unitaria | Ejecutado el 24/11/2026: aprobado | Sí (npm test) |  |
+| CP-033 | Ingreso por cédula: solo desde la pantalla autorizada, mismas reglas que la huella y sin exponer la cédula | RF-012 / HU-017 / CU-004 | P1 | Seguridad | Ejecutado el 01/12/2026: aprobado | Sí (npm test) |  |
+| CP-034 | Ingreso por cédula con formato inválido (vacía, con letras, menos de 6 o más de 15 dígitos) se rechaza | RF-012 / HU-017 | P2 | Unitaria | Ejecutado el 01/12/2026: aprobado | Sí (npm test) |  |
 
 ### 8.2 Ficha detallada de caso de prueba
 
@@ -493,6 +496,7 @@ Este documento establece la estrategia para prevenir defectos, verificar el prod
 | Recuperación de contraseña | Pedir el código, verificarlo y restablecer | RF-009 / HU-014 | RN-016, RN-017 | CP-023 a CP-028 | Aprobado (npm test) | BackendZonafitevolution/test/recuperacionContrasena.test.js |
 | Avisos y consentimientos | Aviso de vencimiento y casillas del cliente | RF-010, RF-011 / HU-015, HU-016 | RN-018, RN-019 | CP-029 a CP-032 | Aprobado (npm test) | test/avisosVencimiento.test.js, test/consentimientoCliente.test.js, test/correoServicio.test.js |
 | Control de acceso  | Validar ingreso por huella            | RF-003, RF-004 / HU-005, HU-006 | RN-002, RN-008 a RN-010 | CP-007 a CP-011, CP-019         | Aprobado (CIC-01) | docs/pruebas/CIC-01-resultados.md |
+| Control de acceso  | Ingreso manual por cédula             | RF-012 / HU-017                 | RN-002, RN-009, RN-010, RN-015 | CP-033, CP-034       | Aprobado (npm test) | BackendZonafitevolution/test/pantallaAcceso.test.js |
 | Membresías y pagos | Asignar, renovar y consultar pagos    | RF-005, RF-006 / HU-004, HU-008 | RN-003 a RN-005, RN-011 | CP-012 a CP-015                 | Aprobado (CIC-01) | docs/pruebas/CIC-01-resultados.md |
 
 ### 10.2 Pruebas de API

@@ -30,6 +30,7 @@
 | 1.5 | 23/11/2026 | Cambios CHG-07 (un ingreso por día en todos los planes) y CHG-08 (RNF-007 en Chrome) | Juan Diego Mejía Llano |  |
 | 1.6 | 23/11/2026 | Entregables finales entregados (v1.0.0) y lista de verificación diligenciada | Juan Diego Mejía Llano |  |
 | 1.7 | 24/11/2026 | Cambios CHG-09 (aviso de vencimiento y consentimientos, CR-010) y CHG-10 (recuperación de contraseña y envío por Brevo, CR-011); plan Hobby de Railway | Juan Diego Mejía Llano |  |
+| 1.8 | 01/12/2026 | Cambio CHG-11 (ingreso manual por cédula, CR-012) y pendiente PEN-02 resuelto: el backend aplica un ingreso por día | Juan Diego Mejía Llano |  |
 
 ### Registro de aprobaciones
 
@@ -647,6 +648,7 @@ También deben registrarse eventos inciertos positivos que puedan mejorar costo,
 | CHG-08 | RNF-007 se limita a Chrome (computador, tablet y celular); Edge y Firefox quedan fuera del alcance de la verificación. | RNF-007, UX-02 | MVP | Juan Diego Mejía Llano | Aprobado | CR-009 |
 | CHG-09 | Aviso por correo 7 días antes del vencimiento (un solo aviso, planes de 15 días o más) y consentimientos del cliente al registrarse. | RF-010, RF-011, HU-015, HU-016 | MVP | Juan Diego Mejía Llano | Aprobado e implementado (24/11/2026) | CR-010 |
 | CHG-10 | Recuperación de contraseña del personal con código al correo y cierre de sesiones; envío de correos por Brevo porque Railway bloquea el SMTP. | RF-009, HU-014 | MVP | Liliana Sofía Panesso Méndez | Aprobado e implementado (24/11/2026) | CR-011 |
+| CHG-11 | Ingreso manual por cédula en la pantalla de ingreso: tras 3 lecturas seguidas de huella no reconocida o 30 s sin lector, la recepción digita la cédula del socio; se aplican las mismas reglas que con la huella. | RF-012, HU-017, CU-004 | MVP | Juan Diego Mejía Llano | Aprobado e implementado (01/12/2026) | CR-012 |
 
 ## 12\. Seguimiento de entregables y calidad
 
@@ -780,7 +782,7 @@ Los indicadores deben apoyar decisiones. Una métrica sin acción asociada no me
 | **ID** | **Pendiente / deuda**                                                                                                                                           | **Impacto**                                                    | **Responsable futuro**       | **Fecha objetivo** | **Evidencia / ubicación**  |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------- | ------------------ | -------------------------- |
 | PEN-01 | No existe tabla de pagos: el registro financiero estima con el precio actual del plan.                                                                          | Histórico financiero inexacto; no se guarda el método de pago. | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |
-| PEN-02 | Regla de un ingreso por día: el frontend la muestra en los planes, pero la validación de acceso del backend todavía no bloquea un segundo ingreso el mismo día. | La pantalla promete una regla que la puerta no aplica.         | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |
+| PEN-02 | Resuelto el 23/11/2026: la validación de acceso del backend niega un segundo ingreso el mismo día en todos los planes (CR-008); una nueva lectura dentro de 30 minutos cuenta como el mismo ingreso. | —                                                              | Liliana Sofía Panesso Méndez |                    | src/services/accesoFisico.service.js |
 | PEN-03 | Resuelto en develop: una tarea diaria marca las membresías vencidas y activa las pendientes.                                                                    | —                                                              | Liliana Sofía Panesso Méndez |                    | src/jobs/membresias.job.js |
 | PEN-04 | Resuelto el 22/11/2026: se retiró la ruta DELETE /api/clientes/:id (TT-002).                                                                                             | —                                       | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |
 | PEN-05 | Resuelto el 22/11/2026: el backend impide borrar la propia cuenta y al último administrador (TT-001).                                                                                                | —                               | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |

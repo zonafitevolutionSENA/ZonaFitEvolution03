@@ -26,6 +26,7 @@
 | 1.2 | 22/11/2026 | Hosting definido y en uso: frontend en Vercel, API y MySQL en Railway; viabilidad económica, dependencias y pendientes actualizados | Juan Diego Mejía Llano |  |  |
 | 1.3 | 22/11/2026 | Introducciones propias en contexto, justificación, beneficios, alcance y MVP en lugar de las instrucciones de la plantilla | Juan Diego Mejía Llano |  |  |
 | 1.4 | 23/11/2026 | Lista de verificación de calidad diligenciada | Juan Diego Mejía Llano |  |  |
+| 1.5 | 01/12/2026 | Pendiente PEN-03 cerrado: costo final del hosting (Railway Hobby y Vercel gratuito) | Juan Diego Mejía Llano |  |  |
 
 ### Aprobaciones
 
@@ -782,7 +783,7 @@ La aprobación no implica aceptación automática de cambios futuros ni compromi
 | ------ | ------------------------------------------------------------------------- | ---------------------------- | ---------------- | ----------- | ---------- |
 | PEN-01 | Evidencias del problema (EVI): registros, entrevista o datos del gimnasio | Juan Diego Mejía Llano       |                  | Alto        | Abierto    |
 | PEN-02 | Línea base de los indicadores IND-01 a IND-04                             | Liliana Sofía Panesso Méndez |                  | Medio       | Abierto    |
-| PEN-03 | Costo final del hosting (proveedor definido: Railway y Vercel)                       | Liliana Sofía Panesso Méndez |                  | Medio       | Abierto    |
+| PEN-03 | Costo final del hosting: Railway plan Hobby, 5 USD al mes con 5 USD de uso incluidos; Vercel plan gratuito | Liliana Sofía Panesso Méndez |                  | Medio       | Cerrado    |
 | PEN-04 | Firmas de autorización del proyecto                                       | Juan Diego Mejía Llano       |                  | Alto        | Abierto    |
 
 ## Anexo D. Guía breve para el instructor o evaluador

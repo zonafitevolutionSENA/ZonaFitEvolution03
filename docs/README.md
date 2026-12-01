@@ -60,6 +60,7 @@ Otros:
 | CR-009 | RNF-007 se verifica solo en Chrome (computador, tablet y celular); Edge y Firefox quedan fuera del alcance (23/11/2026). |
 | CR-010 | Aviso por correo 7 días antes del vencimiento (planes de 15 días o más, un solo aviso) y consentimientos del cliente al registrarse: términos y tratamiento de datos (obligatorio) y avisos por correo (opcional). Implementado el 24/11/2026. |
 | CR-011 | Recuperación de contraseña del personal con un código de 6 dígitos al correo y cierre de las sesiones abiertas; el envío de correos pasa a Brevo porque Railway bloquea el SMTP. Implementado el 24/11/2026. |
+| CR-012 | Ingreso manual por cédula en la pantalla de ingreso: tras 3 lecturas seguidas de huella no reconocida o 30 s sin lector, la recepción digita la cédula del socio; mismas reglas que la huella. Implementado el 01/12/2026. |
 
 ## Pendientes del equipo
 
