@@ -480,7 +480,7 @@ Este documento establece la estrategia para prevenir defectos, verificar el prod
 | ------------------------ | -------------------------------- | ---------------------------------------- | ---------------------- |
 | Instalación reproducible | npm install (backend y frontend) | Sin errores                              | npm ci sin errores (22/11/2026) |
 | Lint / formato           | npm run lint                     | Sin errores críticos                     | Sin errores |
-| Pruebas unitarias        | npm test (node --test) | Aprobadas | 93 pruebas aprobadas |
+| Pruebas unitarias        | npm test (node --test) | Aprobadas | 95 pruebas aprobadas |
 | Pruebas integración      | npm run pruebas-cp | Aprobadas | docs/pruebas/CIC-01-resultados.md (24 de 24); también en cada pull request (GitHub Actions (.github/workflows/ci.yml)) |
 | Build                    | npm run build                    | Exitoso                                  | dist/ generado sin errores |
 | Auditoría dependencias   | npm audit                        | Sin vulnerabilidades críticas sin tratar | 0 vulnerabilidades |

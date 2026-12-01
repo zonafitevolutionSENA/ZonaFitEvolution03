@@ -20,6 +20,7 @@
 | 1.9 | 23/11/2026 | Contrato OpenAPI de la API (openapi.yaml) y Swagger UI en /api/docs; 50 pruebas unitarias | Juan Diego Mejía Llano |  |  | En revisión |
 | 2.0 | 24/11/2026 | Envío de correos (Brevo y Gmail), recuperación de contraseña, aviso de vencimiento, init.sql sin DROP y su ejecución en Railway, supresión y anonimización de datos, dependencias críticas, DT-07 y 93 pruebas | Juan Diego Mejía Llano |  |  | En revisión |
 | 2.1 | 24/11/2026 | Versión v1.1.0 del sistema | Juan Diego Mejía Llano |  |  | En revisión |
+| 2.2 | 01/12/2026 | 95 pruebas unitarias | Juan Diego Mejía Llano |  |  | En revisión |
 
 ### Aprobaciones
 
@@ -225,7 +226,7 @@ Este manual documenta los procedimientos técnicos y operativos necesarios para 
 | **Ruta**                     | **Contenido**                           | **Responsabilidad**          | **Artefactos principales**                              |
 | ---------------------------- | --------------------------------------- | ---------------------------- | ------------------------------------------------------- |
 | /BackendZonafitevolution/src | API en capas                            | Liliana Sofía Panesso Méndez | routes, controllers, services, repositories             |
-| /tests                       | BackendZonafitevolution/test (93 pruebas) y scripts/pruebas-cp.js                      |                              |                                                         |
+| /tests                       | BackendZonafitevolution/test (95 pruebas) y scripts/pruebas-cp.js                      |                              |                                                         |
 | /docs                        | Documentos del proyecto                 | Juan Diego Mejía Llano       | analisis/Historias\_de\_Usuario\_y\_Casos\_de\_Uso.docx |
 | /migrations                  | No existe; esquema en database/init.sql | Liliana Sofía Panesso Méndez | init.sql                                                |
 | /scripts                     | Utilidades del backend                  | Liliana Sofía Panesso Méndez | crear-admin.js                                          |
@@ -848,7 +849,7 @@ El despliegue de producción se hizo el 11/11/2026. Los cambios posteriores se p
 | DT-05  | Resuelto: el backend impide borrar la propia cuenta y al último administrador (TT-001).                       | —                               |            |               | TT-001.                                                                               |                      |
 | DT-06  | Resuelto: límite de intentos de inicio de sesión y de recuperación de contraseña; CORS restringido a ORIGEN_FRONTEND. | — |            |               | Integrar TT-003 y TT-004.                                                                      |                      |
 | DT-07  | Resuelta en parte: token en sessionStorage (termina al cerrar la pestaña) y revocación al restablecer la contraseña o eliminar el usuario. | Exposición ante XSS mientras la pestaña esté abierta (mitigada con la CSP). |            |               | Evaluar cookies httpOnly.                                                                      |                      |
-| DT-08  | Resuelto: 93 pruebas unitarias, ciclo de integración y GitHub Actions (.github/workflows/ci.yml).                         | —                      |            |               | TT-007 y TT-008.                                                                               |                      |
+| DT-08  | Resuelto: 95 pruebas unitarias, ciclo de integración y GitHub Actions (.github/workflows/ci.yml).                         | —                      |            |               | TT-007 y TT-008.                                                                               |                      |
 | DT-09  | Navegación por estado, sin React Router.                                               | Pantallas sin URL propia.                                      |            |               | Incorporar React Router.                                                                       |                      |
 | DT-10  | Esquema creado con init.sql, sin migraciones.                                          | Sin historial de versiones del esquema; init.sql agrega las columnas y tablas que falten sin borrar datos. |            |               | Decisión del equipo: init.sql es el único script; no borra datos y se vuelve a ejecutar ante cada cambio de esquema. |                      |
 | DT-11  | Resuelto: desplegado en Vercel y Railway (PR #59 a #62).                                  | —                                        |            |               | TT-009.                                                                                        |                      |
@@ -972,7 +973,7 @@ El despliegue de producción se hizo el 11/11/2026. Los cambios posteriores se p
 | Migraciones y semillas   | database/init.sql, scripts/crear-admin.js                  | v1.0.0 | Sí | init.sql se ejecuta en cada PR |
 | API / OpenAPI            | BackendZonafitevolution/openapi.yaml y Swagger UI en /api/docs | v1.0.0 | Sí | test/openapi.test.js compara el contrato con las rutas de Express |
 | Pipeline                 | .github/workflows/ci.yml | v1.0.0 | Sí | Pruebas, lint, build, audit e integración |
-| Pruebas y cobertura      | BackendZonafitevolution/test y docs/pruebas | v1.0.0 | Sí | 93 pruebas; 65 % de líneas |
+| Pruebas y cobertura      | BackendZonafitevolution/test y docs/pruebas | v1.0.0 | Sí | 95 pruebas; 65 % de líneas |
 | Configuración de ejemplo | BackendZonafitevolution/.env.example                       | v1.0.0 | Sí | Sin secretos |
 | Respaldo / restauración  | Sección 15 de este manual y docs/pruebas/DAT-06-respaldo-y-restauracion.md | 1.8 | Sí | Restauración probada el 23/11/2026 |
 | Licencia y atribuciones  | LICENSE (ISC) | v1.0.0 | Sí |  |

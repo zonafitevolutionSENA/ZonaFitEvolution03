@@ -13,6 +13,7 @@
 | 0.4 | 22/11/2026 | Portátil de recepción con arranque automático del agente y la pantalla; verificación con «Verificar lector ZonaFit» | Juan Diego Mejía Llano |  |  | Borrador |
 | 0.5 | 24/11/2026 | Demostraciones DEM-06 (restablecer contraseña) y DEM-07 (consentimientos y aviso de vencimiento); modelo de 9 tablas y cambios hasta CR-011 | Juan Diego Mejía Llano |  |  | Borrador |
 | 0.6 | 24/11/2026 | Versión evaluada v1.1.0 | Juan Diego Mejía Llano |  |  | Borrador |
+| 0.7 | 01/12/2026 | Cambios hasta CR-012 (ingreso manual por cédula) | Juan Diego Mejía Llano |  |  | Borrador |
 
 ### Aprobaciones
 
@@ -107,7 +108,7 @@ La sustentación es una evaluación técnica y funcional de la solución entrega
 | **Bloque**          | **Mensaje principal**                                                    | **Evidencia que se mostrará**      | **Duración** | **Responsable**                                                                 |
 | ------------------- | ------------------------------------------------------------------------ | ---------------------------------- | ------------ | ------------------------------------------------------------------------------- |
 | Problema y valor    | Ingresos con membresía vencida y filas en la recepción                   | Formulación (INI-01)               |              | Juan Diego Mejía Llano                                                          |
-| Alcance             | MVP, exclusiones y cambios (CR-001 a CR-011)                             | Alcance (REQ-01) y backlog en Jira |              | Juan Diego Mejía Llano                                                          |
+| Alcance             | MVP, exclusiones y cambios (CR-001 a CR-012)                             | Alcance (REQ-01) y backlog en Jira |              | Juan Diego Mejía Llano                                                          |
 | Arquitectura        | Capas, patrones (State, Adapter, Facade, Singleton) y modelo de 9 tablas | ARQ-01 y código                    |              | Liliana Sofía Panesso Méndez                                                    |
 | Demostración        | Flujos DEM-01 a DEM-05                                                   | Aplicación en vivo                 |              | Juan Diego Mejía Llano, Liliana Sofía Panesso Méndez y Maileth Begambre Movilla |
 | Pruebas y seguridad | Casos críticos, JWT, bcrypt, hash de huellas y permisos en servidor      | CAL-01 y evidencias                |              | Liliana Sofía Panesso Méndez                                                    |

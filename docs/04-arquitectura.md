@@ -832,7 +832,7 @@ El esquema físico se crea con database/init.sql (único script, sin migraciones
 | **Control**            | **Herramienta**       | **Ejecución** | **Criterio de aceptación**   | **Evidencia** |
 | ---------------------- | --------------------- | ------------- | ---------------------------- | ------------- |
 | Lint                   | ESLint (npm run lint) | GitHub Actions en cada pull request | Sin errores críticos         | Sin errores (22/11/2026) |
-| Pruebas                | node --test (npm test) y npm run pruebas-cp | GitHub Actions en cada pull request | Suite aprobada | 93 pruebas unitarias (65 % de líneas) y 24 de 24 casos del ciclo CIC-01 (docs/pruebas/CIC-01-resultados.md) |
+| Pruebas                | node --test (npm test) y npm run pruebas-cp | GitHub Actions en cada pull request | Suite aprobada | 95 pruebas unitarias (65 % de líneas) y 24 de 24 casos del ciclo CIC-01 (docs/pruebas/CIC-01-resultados.md) |
 | Build                  | Vite (npm run build)  | GitHub Actions en cada pull request | Construcción reproducible    | Construcción exitosa (22/11/2026) |
 | Auditoría dependencias | npm audit             | GitHub Actions en cada pull request | Sin críticas sin tratamiento | npm audit: 0 vulnerabilidades en backend, frontend y agente (22/11/2026) |
 | Análisis estático      |                       |               |                              |               |
