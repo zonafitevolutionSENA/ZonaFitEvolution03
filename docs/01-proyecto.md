@@ -27,6 +27,7 @@
 | 1.3 | 22/11/2026 | Introducciones propias en contexto, justificación, beneficios, alcance y MVP en lugar de las instrucciones de la plantilla | Juan Diego Mejía Llano |  |  |
 | 1.4 | 23/11/2026 | Lista de verificación de calidad diligenciada | Juan Diego Mejía Llano |  |  |
 | 1.5 | 01/12/2026 | Pendiente PEN-03 cerrado: costo final del hosting (Railway Hobby y Vercel gratuito); viabilidad económica con el plan Hobby activo | Juan Diego Mejía Llano |  |  |
+| 1.6 | 01/12/2026 | Evidencias iniciales (EVI-01 y EVI-02) y pendientes PEN-01 y PEN-02 cerrados por decisión del equipo: sin entrevista y línea base de los indicadores en blanco | Juan Diego Mejía Llano |  |  |
 
 ### Aprobaciones
 
@@ -272,9 +273,8 @@ El gimnasio Zona Fit Evolution controla hoy el ingreso de 300 a 400 clientes reg
 
 | **ID** | **Evidencia** | **Tipo** | **Fuente** | **Fecha** | **Hallazgo principal** | **Ubicación** |
 | ------ | ------------- | -------- | ---------- | --------- | ---------------------- | ------------- |
-| EVI-01 |               |          |            |           |                        |               |
-| EVI-02 |               |          |            |           |                        |               |
-| EVI-03 |               |          |            |           |                        |               |
+| EVI-01 | Levantamiento de información con el propietario del gimnasio | Descripción del proceso | Propietario (STK-01) | Inicio del proyecto | Ingreso, vigencia y pagos se controlan de forma manual en la recepción, sin validación automática de la vigencia | Sección 3.1 y documento maestro (v2.3) |
+| EVI-02 | Decisión del equipo: no se realizan entrevistas ni se recopilan registros adicionales del gimnasio | Decisión | Equipo del proyecto | 01/12/2026 | La evidencia del problema queda en EVI-01 | Anexo C (PEN-01) |
 
 <table>
 <tbody>
@@ -735,12 +735,12 @@ La aprobación no implica aceptación automática de cambios futuros ni compromi
 | 1       | El contexto explica cómo funciona actualmente el proceso.        | Sí |  | Sección 3 |
 | 2       | El problema no está redactado como ausencia de una solución.     | Sí |  | Sección 4.1 |
 | 3       | Las causas y efectos están diferenciados.                        | Sí |  | Árbol del problema (4.2) |
-| 4       | Existe evidencia inicial que respalda el problema.               | Parcial |  | Sección 3.2. PEN-01: faltan registros o entrevista del gimnasio |
+| 4       | Existe evidencia inicial que respalda el problema.                | Sí |  | Sección 3.2 (EVI-01). Por decisión del equipo no se hace entrevista (PEN-01 cerrado) |
 | 5       | La población afectada está identificada.                         | Sí |  | Sección 3 |
 | 6       | La justificación considera valor y viabilidad.                   | Sí |  | Sección 5 |
 | 7       | El objetivo general se relaciona directamente con el problema.   | Sí |  | Sección 6.1 |
 | 8       | Los objetivos específicos son verificables.                      | Sí |  | Validación SMART (6.3) |
-| 9       | Los indicadores tienen meta, unidad y método de medición.        | Parcial |  | Sección 8. PEN-02: falta la línea base de IND-01 a IND-04 |
+| 9       | Los indicadores tienen meta, unidad y método de medición.         | Sí |  | Sección 8. La línea base queda en blanco por decisión del equipo (PEN-02 cerrado) |
 | 10      | El alcance preliminar distingue inclusiones y exclusiones.       | Sí |  | Sección 9 |
 | 11      | El MVP está claramente identificado.                             | Sí |  | MVP v1.0.0 |
 | 12      | Los entregables tienen criterios de aceptación.                  | Sí |  | Entregables con criterios |
@@ -781,8 +781,8 @@ La aprobación no implica aceptación automática de cambios futuros ni compromi
 
 | **ID** | **Información pendiente**                                                 | **Responsable**              | **Fecha límite** | **Impacto** | **Estado** |
 | ------ | ------------------------------------------------------------------------- | ---------------------------- | ---------------- | ----------- | ---------- |
-| PEN-01 | Evidencias del problema (EVI): registros, entrevista o datos del gimnasio | Juan Diego Mejía Llano       |                  | Alto        | Abierto    |
-| PEN-02 | Línea base de los indicadores IND-01 a IND-04                             | Liliana Sofía Panesso Méndez |                  | Medio       | Abierto    |
+| PEN-01 | Evidencias del problema (EVI): no se hará entrevista ni se recopilarán registros del gimnasio; la evidencia es el levantamiento con el propietario (EVI-01) | Juan Diego Mejía Llano | 01/12/2026 | Alto | Cerrado (decisión del equipo) |
+| PEN-02 | Línea base de los indicadores IND-01 a IND-04: queda en blanco; el cumplimiento se verifica contra la meta | Liliana Sofía Panesso Méndez | 01/12/2026 | Medio | Cerrado (decisión del equipo) |
 | PEN-03 | Costo final del hosting: Railway plan Hobby, 5 USD al mes con 5 USD de uso incluidos; Vercel plan gratuito | Liliana Sofía Panesso Méndez |                  | Medio       | Cerrado    |
 | PEN-04 | Firmas de autorización del proyecto                                       | Juan Diego Mejía Llano       |                  | Alto        | Abierto    |
 

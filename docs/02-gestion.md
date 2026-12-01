@@ -31,6 +31,7 @@
 | 1.6 | 23/11/2026 | Entregables finales entregados (v1.0.0) y lista de verificación diligenciada | Juan Diego Mejía Llano |  |
 | 1.7 | 24/11/2026 | Cambios CHG-09 (aviso de vencimiento y consentimientos, CR-010) y CHG-10 (recuperación de contraseña y envío por Brevo, CR-011); plan Hobby de Railway | Juan Diego Mejía Llano |  |
 | 1.8 | 01/12/2026 | Cambio CHG-11 (ingreso manual por cédula, CR-012) y pendiente PEN-02 resuelto: el backend aplica un ingreso por día | Juan Diego Mejía Llano |  |
+| 1.9 | 01/12/2026 | PEN-06 resuelto (CORS restringido), compromiso ACP-01 (firmas) y lecciones aprendidas remitidas al Informe de cierre | Juan Diego Mejía Llano |  |
 
 ### Registro de aprobaciones
 
@@ -492,7 +493,7 @@ R = Responsable de ejecutar; A = Responsable final de aprobar o rendir cuentas; 
 
 | **ID** | **Compromiso** | **Responsable** | **Fecha acordada** | **Resultado esperado** | **Estado** | **Evidencia** |
 | ------ | -------------- | --------------- | ------------------ | ---------------------- | ---------- | ------------- |
-| ACP-01 |                |                 |                    |                        | Pendiente  |               |
+| ACP-01 | Firmar la autorización del proyecto (PEN-04) y el acta de cierre | Juan Diego Mejía Llano | 12/12/2026 | Documentos firmados por el patrocinador y el equipo | Pendiente | Formulación (aprobaciones) e Informe de cierre (sección 20) |
 
 <table>
 <tbody>
@@ -775,7 +776,7 @@ Los indicadores deben apoyar decisiones. Una métrica sin acción asociada no me
 
 | **ID** | **Situación** | **Qué funcionó** | **Qué no funcionó** | **Aprendizaje** | **Recomendación futura** |
 | ------ | ------------- | ---------------- | ------------------- | --------------- | ------------------------ |
-| LA-01  |               |                  |                     |                 |                          |
+| LA-01  | Las lecciones aprendidas del proyecto se registran en el Informe de cierre y entrega (sección 16) | — | — | — | — |
 
 ### 15.3 Transferencia de pendientes
 
@@ -786,7 +787,7 @@ Los indicadores deben apoyar decisiones. Una métrica sin acción asociada no me
 | PEN-03 | Resuelto en develop: una tarea diaria marca las membresías vencidas y activa las pendientes.                                                                    | —                                                              | Liliana Sofía Panesso Méndez |                    | src/jobs/membresias.job.js |
 | PEN-04 | Resuelto el 22/11/2026: se retiró la ruta DELETE /api/clientes/:id (TT-002).                                                                                             | —                                       | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |
 | PEN-05 | Resuelto el 22/11/2026: el backend impide borrar la propia cuenta y al último administrador (TT-001).                                                                                                | —                               | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |
-| PEN-06 | CORS abierto (el límite de 5 intentos de inicio de sesión cada 15 minutos ya está implementado).                                                                | Exposición de la API en producción.                            | Liliana Sofía Panesso Méndez |                    | Informe de cierre / DT     |
+| PEN-06 | Resuelto: CORS restringido a los dominios configurados en ORIGEN_FRONTEND (OBS-003); el límite de 5 intentos de inicio de sesión cada 15 minutos también está implementado. | — | Liliana Sofía Panesso Méndez |  | src/app.js |
 
 ## 16\. Lista de verificación
 
