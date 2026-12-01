@@ -41,6 +41,7 @@ function soloPantallaAutorizada(req, res, next) {
 }
 
 router.post('/pantalla/validar', soloPantallaAutorizada, limiteIngreso, accesoFisicoController.validarPantalla);
+router.post('/pantalla/cedula', soloPantallaAutorizada, limiteIngreso, accesoFisicoController.validarPantallaCedula);
 router.post('/validar', verificarToken, permitirRoles(ROLES.ADMIN, ROLES.EMPLEADO), accesoFisicoController.validar);
 router.get('/historial', verificarToken, permitirRoles(ROLES.ADMIN, ROLES.EMPLEADO), accesoFisicoController.historial);
 

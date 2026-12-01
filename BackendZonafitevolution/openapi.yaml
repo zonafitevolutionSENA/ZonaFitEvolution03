@@ -869,6 +869,62 @@ paths:
         '429':
           description: Demasiadas lecturas en un minuto
         '503': { $ref: '#/components/responses/LectorDesconectado' }
+  /acceso-fisico/pantalla/cedula:
+    post:
+      tags: [Acceso físico]
+      summary: Ingreso manual por cédula desde la pantalla de ingreso
+      description: |
+        Contingencia cuando la huella falla (3 lecturas seguidas no reconocidas) o el lector no responde:
+        la recepción digita la cédula del socio en la pantalla de ingreso. Aplica las mismas reglas que la huella
+        (estado de la membresía, un ingreso por día, tiquetera) y el historial lo registra con el prefijo «Por cédula:».
+        Misma autorización y límite que `/acceso-fisico/pantalla/validar`. Solo devuelve el nombre del socio, nunca la cédula.
+      security:
+        - pantallaToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cedula]
+              properties:
+                cedula: { type: string, pattern: '^[0-9]{6,15}$', example: '1036123456' }
+      responses:
+        '200':
+          description: Resultado de la validación
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cliente:
+                    type: object
+                    properties:
+                      nombre: { type: string }
+                  permitido: { type: boolean }
+                  motivo: { type: string }
+                  ingresos_restantes: { type: integer, description: Solo tiqueteras }
+                  vence: { type: string, format: date, description: Solo tiqueteras }
+                  tiene_huella: { type: boolean, description: Si es false, la pantalla invita a registrar la huella }
+        '400':
+          description: Cédula con formato inválido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { error: La cédula debe tener entre 6 y 15 dígitos }
+        '403':
+          description: Pantalla de ingreso no autorizada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404':
+          description: Cédula no registrada (queda registrada como intento denegado)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { error: Cédula no registrada }
+        '429':
+          description: Demasiadas lecturas en un minuto
   /acceso-fisico/historial:
     get:
       tags: [Acceso físico]

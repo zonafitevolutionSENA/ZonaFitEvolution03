@@ -4,6 +4,10 @@ Cambios relevantes de Zona Fit Evolution. Formato basado en [Keep a Changelog](h
 
 ## [Sin publicar]
 
+### Added
+- Ingreso manual por cédula en la pantalla de ingreso: después de 3 lecturas de huella seguidas no reconocidas (el contador vuelve a cero a los 2 minutos sin fallos) o si el lector lleva 30 s sin conectarse, se abre un formulario donde la recepción digita la cédula del socio. Aplica las mismas reglas que la huella y el historial lo marca con «Por cédula:». Ruta `POST /api/acceso-fisico/pantalla/cedula`.
+- Invitación a registrar la huella en la pantalla de ingreso: aparece en cada fallo de lectura y después de un ingreso por cédula si el socio aún no tiene huella.
+
 ## [1.1.0] – 24/11/2026
 
 Recuperación de contraseña, envío de correos por Brevo, aviso de vencimiento y consentimientos del cliente (CR-010 y CR-011), con la documentación actualizada (etiqueta `v1.1.0`).
